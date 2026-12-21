@@ -1,0 +1,13 @@
+# Lista de endpoints de ejemplo (una por línea)
+health
+api/islas
+api/municipios?isla=TF
+api/municipios?isla=1
+api/municipios?isla=-1
+api/callejero/buscar?q=Teide
+api/portales?via_id=1
+api/planeamiento/consulta?lon=-16.25&lat=28.46
+api/estaciones/meteo
+api/estaciones/gnss
+api/meteo/1?dias=2
+api/catalogo
