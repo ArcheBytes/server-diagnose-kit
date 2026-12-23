@@ -56,7 +56,9 @@ docker exec geoportal-web printenv DB_PASSWORD                        # muestra 
 docker exec geoportal-db printenv POSTGRES_USER POSTGRES_DB
 docker exec geoportal-web sed -n '1,70p' /app/app.py
 docker exec geoportal-web sh -c "tr '\0' ' ' < /proc/1/cmdline; echo"
-docker exec -i geoportal-web bash < routes.sh
+docker exec -i geoportal-web bash < routes.sh        # script del servidor, ejecutado DENTRO del contenedor
+bash routes.sh                                       # el mismo, ejecutado FUERA, en el propio servidor
+sudo bash /root/restaurar-callejero.sh               # fuera, con privilegios de root
 
 # Copiar ficheros y aplicar un cambio provisional
 docker cp geoportal-web:/app/app.py ~/app.py
